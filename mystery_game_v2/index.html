@@ -28,7 +28,7 @@
   }
   #main {
     display: grid;
-    grid-template-columns: 1fr 320px;
+    grid-template-columns: 65% 35%;
     flex: 1;
     overflow: hidden;
     gap: 0;
@@ -50,6 +50,14 @@
   #output::-webkit-scrollbar { width: 6px; }
   #output::-webkit-scrollbar-track { background: #0d0d1a; }
   #output::-webkit-scrollbar-thumb { background: #2a2a4a; border-radius: 3px; }
+  @keyframes blink { 0%,100% { opacity:1; } 50% { opacity:0; } }
+  #output::after {
+    content: "█";
+    color: #c9a227;
+    animation: blink 1.2s step-end infinite;
+    font-size: 0.9em;
+    vertical-align: text-bottom;
+  }
   #input-row {
     display: flex;
     border-top: 2px solid #2a2a4a;
@@ -199,7 +207,8 @@
   <p>The sacred Crown of Eldoria — passed down through generations of kings — has vanished from the Royal Vault. Without it, the coronation cannot proceed and the kingdom teeters on the edge of civil war.</p>
   <p>You are Roland, a young scholar and amateur detective, visiting the castle when the theft is discovered. The king's advisor, Lord Harwick, has sealed the castle gates. No one enters or leaves until the crown is found.</p>
   <p style="color:#c9a227; font-style:italic;">The weight of a kingdom rests on your shoulders.</p>
-  <button id="begin-btn" onclick="startGame()">BEGIN YOUR ADVENTURE</button>
+  <p style="color:#888;margin-top:10px;font-size:0.85em;">Press ENTER or click Begin to start your adventure</p>
+  <button id="begin-btn" onclick="startGame()">✦ BEGIN YOUR ADVENTURE ✦</button>
 </div>
 <div id="win-screen">
   <h1>✦ VICTORY! ✦</h1>
@@ -958,6 +967,13 @@ document.addEventListener("DOMContentLoaded", () => {
       e.preventDefault();
       if (histIdx > 0) { histIdx--; input.value = cmdHistory[histIdx]; }
       else { histIdx = -1; input.value = ""; }
+    }
+  });
+  // Allow pressing Enter on intro screen to begin
+  document.addEventListener("keydown", e => {
+    const intro = document.getElementById("intro-screen");
+    if (intro && intro.style.display !== "none" && e.key === "Enter") {
+      startGame();
     }
   });
   updateMap();
